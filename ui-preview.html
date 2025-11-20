@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>念念 App UI 设计预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-btn {
+            padding: 12px 24px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .theme-btn.active {
+            border-width: 3px;
+            font-weight: 600;
+        }
+        
+        .theme-purple { border-color: #7C3AED; color: #7C3AED; }
+        .theme-purple.active { background: #7C3AED; color: white; }
+        
+        .theme-blue { border-color: #3B82F6; color: #3B82F6; }
+        .theme-blue.active { background: #3B82F6; color: white; }
+        
+        .theme-orange { border-color: #F59E0B; color: #F59E0B; }
+        .theme-orange.active { background: #F59E0B; color: white; }
+        
+        .theme-green { border-color: #059669; color: #059669; }
+        .theme-green.active { background: #059669; color: white; }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .preview-section {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .phone-mockup {
+            width: 100%;
+            max-width: 375px;
+            margin: 0 auto;
+            background: #f8f8f8;
+            border-radius: 30px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .phone-screen {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 667px;
+        }
+        
+        /* Header Styles */
+        .app-header {
+            padding: 20px;
+            text-align: center;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            position: relative;
+        }
+        
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .menu-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .filter-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Card Styles */
+        .card-list {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(667px - 130px);
+        }
+        
+        .idea-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .idea-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .idea-card.with-border {
+            border-left: 4px solid;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1F2937;
+        }
+        
+        .card-divider {
+            height: 1px;
+            background: #E5E7EB;
+            margin: 12px 0;
+        }
+        
+        .thought-text {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .thought-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #9CA3AF;
+            margin-top: 12px;
+        }
+        
+        .count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            padding: 0 8px;
+        }
+        
+        /* Bottom Bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 20px;
+            background: #F5F5F5;
+            border-top: 1px solid #E5E7EB;
+        }
+        
+        .input-button {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .input-button:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .plus-icon {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .input-placeholder {
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+        
+        /* Color Variables */
+        .theme-purple-active {
+            --primary-color: #7C3AED;
+            --primary-light: #A78BFA;
+            --primary-dark: #5B21B6;
+        }
+        
+        .theme-blue-active {
+            --primary-color: #3B82F6;
+            --primary-light: #60A5FA;
+            --primary-dark: #1E40AF;
+        }
+        
+        .theme-orange-active {
+            --primary-color: #F59E0B;
+            --primary-light: #FCD34D;
+            --primary-dark: #D97706;
+        }
+        
+        .theme-green-active {
+            --primary-color: #059669;
+            --primary-light: #34D399;
+            --primary-dark: #047857;
+        }
+        
+        /* Comparison Grid */
+        .comparison-section {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .comparison-item h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .old-design .idea-card {
+            box-shadow: none;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .new-design .idea-card {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 念念 App UI 设计预览</h1>
+        
+        <div class="theme-selector">
+            <button class="theme-btn theme-purple active" onclick="changeTheme('purple')">
+                💜 静谧紫色（推荐）
+            </button>
+            <button class="theme-btn theme-blue" onclick="changeTheme('blue')">
+                💙 深蓝色
+            </button>
+            <button class="theme-btn theme-orange" onclick="changeTheme('orange')">
+                🧡 暖橙色
+            </button>
+            <button class="theme-btn theme-green" onclick="changeTheme('green')">
+                💚 墨绿色
+            </button>
+        </div>
+        
+        <div class="preview-grid">
+            <!-- 当前设计 -->
+            <div class="preview-section old-design">
+                <h2 class="section-title">❌ 当前设计（过于简洁）</h2>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-header">
+                            <span class="menu-icon">☰</span>
+                            <div class="app-title" style="color: #000;">念念</div>
+                            <span class="filter-icon">⋮</span>
+                        </div>
+                        
+                        <div class="card-list">
+                            <div class="idea-card">
+                                <div class="card-title">周末计划</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月9日 12:34 | 去公园散步，呼吸新鲜空气...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月9日 15:20 | 还是去咖啡厅看书吧...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-count">5个想法</div>
+                            </div>
+                            
+                            <div class="idea-card">
+                                <div class="card-title">读书笔记</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月8日 09:15 | 开始读《人类简史》...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-count">3个想法</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bottom-bar">
+                            <div class="input-button">
+                                <span class="plus-icon" style="color: #666;">+</span>
+                                <span class="input-placeholder">现在你在想什么？</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 优化后设计 -->
+            <div class="preview-section new-design">
+                <h2 class="section-title">✨ 优化后设计（有层次感）</h2>
+                <div class="phone-mockup">
+                    <div class="phone-screen theme-purple-active" id="newDesign">
+                        <div class="app-header" style="background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%);">
+                            <span class="menu-icon" style="color: var(--primary-color);">☰</span>
+                            <div class="app-title" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">念念</div>
+                            <span class="filter-icon" style="color: var(--primary-color);">⋮</span>
+                        </div>
+                        
+                        <div class="card-list">
+                            <div class="idea-card with-border" style="border-left-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
+                                <div class="card-title">周末计划</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月9日 12:34 | 去公园散步，呼吸新鲜空气...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月9日 15:20 | 还是去咖啡厅看书吧...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-count">
+                                    <span class="count-badge" style="background: var(--primary-color);">5</span>
+                                    个想法
+                                </div>
+                            </div>
+                            
+                            <div class="idea-card with-border" style="border-left-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.07);">
+                                <div class="card-title">读书笔记</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月8日 09:15 | 开始读《人类简史》...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-count">
+                                    <span class="count-badge" style="background: var(--primary-color);">3</span>
+                                    个想法
+                                </div>
+                            </div>
+                            
+                            <div class="idea-card with-border" style="border-left-color: #10B981; box-shadow: 0 2px 4px rgba(0,0,0,0.05); background: #F9FAFB; opacity: 0.8;">
+                                <div class="card-title" style="text-decoration: line-through; color: #6B7280;">
+                                    旅行计划 <span style="background: #10B981; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 8px;">😊 想完啦</span>
+                                </div>
+                                <div class="card-divider"></div>
+                                <div class="thought-text">10月5日 10:00 | 国庆去哪里玩...</div>
+                                <div class="card-divider"></div>
+                                <div class="thought-count">
+                                    <span class="count-badge" style="background: #10B981;">8</span>
+                                    个想法
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bottom-bar">
+                            <div class="input-button" style="border-color: var(--primary-light);">
+                                <span class="plus-icon" style="color: var(--primary-color);">+</span>
+                                <span class="input-placeholder">现在你在想什么？</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 对比说明 -->
+        <div class="comparison-section">
+            <h2 style="text-align: center; margin-bottom: 10px;">📊 设计优化对比</h2>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h3>当前设计的问题</h3>
+                    <ul style="line-height: 2; color: #666;">
+                        <li>❌ 纯黑标题，缺乏品牌感</li>
+                        <li>❌ 卡片无阴影，层次感弱</li>
+                        <li>❌ 没有主题色，过于素淡</li>
+                        <li>❌ 计数样式单调</li>
+                        <li>❌ 图标使用 emoji，不够精致</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h3>优化后的改进</h3>
+                    <ul style="line-height: 2; color: #666;">
+                        <li>✅ 渐变色标题，有品牌识别度</li>
+                        <li>✅ 卡片阴影 + 左侧彩条，层次丰富</li>
+                        <li>✅ 主题色融入关键位置</li>
+                        <li>✅ 圆形徽章计数，更精致</li>
+                        <li>✅ 统一图标系统（后续用图标库）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function changeTheme(theme) {
+            // 更新按钮状态
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.theme-${theme}`).classList.add('active');
+            
+            // 更新预览主题
+            const newDesign = document.getElementById('newDesign');
+            newDesign.className = 'phone-screen theme-' + theme + '-active';
+            
+            // 更新 CSS 变量
+            const colors = {
+                purple: { primary: '#7C3AED', light: '#A78BFA', dark: '#5B21B6' },
+                blue: { primary: '#3B82F6', light: '#60A5FA', dark: '#1E40AF' },
+                orange: { primary: '#F59E0B', light: '#FCD34D', dark: '#D97706' },
+                green: { primary: '#059669', light: '#34D399', dark: '#047857' }
+            };
+            
+            const color = colors[theme];
+            newDesign.style.setProperty('--primary-color', color.primary);
+            newDesign.style.setProperty('--primary-light', color.light);
+            newDesign.style.setProperty('--primary-dark', color.dark);
+        }
+    </script>
+</body>
+</html>
+
